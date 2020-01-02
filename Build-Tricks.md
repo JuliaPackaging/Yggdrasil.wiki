@@ -2,6 +2,32 @@ This page collects some known build errors and trick how to fix them
 
 ## Any platform
 
+### Header files of the dependencies can't be found
+
+Sometimes the build system can't find the header files of the dependencies, even if they're properly installed.  When this happens, you have to tell the C/C++ preprocessor where the files are by setting the `CPPFLAGS` environment variable:
+
+```sh
+export CPPFLAGS="-I${prefix}/include"
+./configure --prefix=${prefix} --build=${MACHTYPE} --host=${target}
+make -j${nprocs}
+make install
+```
+
+See for example [Cairo](https://github.com/JuliaPackaging/Yggdrasil/blob/9a1ae803823e0dba7628bc71ff794d0c79e39c95/C/Cairo/build_tarballs.jl#L16-L17) build script.
+
+## Libraries of the dependencies can't be found
+
+Like in the section above, it may happen that the build system fails to find the libraries of the dependencies, even when they're installed to the right place.  In these case, you have to inform the linker where the libraries are by setting the `LDFLAGS` environment variable:
+
+```sh
+export LDFLAGS="-L${libdir}"
+./configure --prefix=${prefix} --build=${MACHTYPE} --host=${target}
+make -j${nprocs}
+make install
+```
+
+See for example [libwebp](https://github.com/JuliaPackaging/Yggdrasil/blob/9a1ae803823e0dba7628bc71ff794d0c79e39c95/L/libwebp/build_tarballs.jl#L19-L21) build script (in this case this was needed only when building for FreeBSD).
+
 ### Running foreign executables
 
 The build environment provided by `BinaryBuilder` is a `x86_64-linux-musl`, and it can run executables for the following platforms: `x86_64-linux-musl`, `x86_64-linux-gnu`, `i686-linux-gnu`.  For all other platforms, if the build system tries to run a foreign executable you'll get an error, usually something like
@@ -32,7 +58,7 @@ if [[ "${target}" == *-freebsd* ]]; then
     export LDFLAGS="-lexecinfo"
 fi
 ./configure --prefix=${prefix} --build=${MACHTYPE} --host=${target}
-make -j ${nprocs}
+make -j${nprocs}
 make install
 ```
 
@@ -66,7 +92,7 @@ if [[ "${target}" == *-mingw* ]]; then
     FLAGS+=(LDFLAGS="-no-undefined")
 fi
 ./configure --prefix=${prefix} --build=${MACHTYPE} --host=${target}
-make -j ${nprocs} "${FLAGS[@]}"
+make -j${nprocs} "${FLAGS[@]}"
 make install
 ```
 
