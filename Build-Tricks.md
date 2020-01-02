@@ -1,6 +1,6 @@
 This page collects some known build errors and trick how to fix them
 
-## Platform-independent
+## Any platform
 
 ### Running foreign executables
 
