@@ -1,5 +1,19 @@
 This page collects some known build errors and trick how to fix them
 
+## Platform-independent
+
+### Running foreign executables
+
+The build environment provided by `BinaryBuilder` is a `x86_64-linux-musl`, and it can run executables for the following platforms: `x86_64-linux-musl`, `x86_64-linux-gnu`, `i686-linux-gnu`.  For all other platforms, if the build system tries to run a foreign executable you'll get an error, usually something like
+
+```
+./foreign.exe: line 1: ELF��
+                       @@xG@8@@@@@@���@�@@����A�A����A�A���@�@: not found
+./foreign.exe: line 1: syntax error: unexpected end of file (expecting ")")
+```
+
+This is one of worst cases, as there isn't a simple solution.  You have to look into the build process to see if running the executable can be skipped (see for example the patch to not run `dot` in [#351](https://github.com/JuliaPackaging/Yggdrasil/pull/351)), or replaced by something else.  If the executable is a compile-time only utility, try to build it with the native compiler (see for example the patch to build a native `mkdefs` in [#351](https://github.com/JuliaPackaging/Yggdrasil/pull/351))
+
 ## FreeBSD
 
 ### ``undefined reference to `backtrace_symbols'``
@@ -21,6 +35,8 @@ fi
 make -j ${nprocs}
 make install
 ```
+
+See for example [#354](https://github.com/JuliaPackaging/Yggdrasil/pull/354).
 
 ## Windows
 
@@ -53,3 +69,5 @@ fi
 make -j ${nprocs} "${FLAGS[@]}"
 make install
 ```
+
+See for example [#170](https://github.com/JuliaPackaging/Yggdrasil/pull/170), [#354](https://github.com/JuliaPackaging/Yggdrasil/pull/354).
