@@ -28,6 +28,24 @@ make install
 
 See for example [libwebp](https://github.com/JuliaPackaging/Yggdrasil/blob/9a1ae803823e0dba7628bc71ff794d0c79e39c95/L/libwebp/build_tarballs.jl#L19-L21) build script (in this case this was needed only when building for FreeBSD).
 
+### Old Autoconf helper scripts
+
+Packages using Autoconf come with some helper scripts -- like `config.sub` and `config.guess` -- that the upstream developers need to keep up-to-date in order to get the latest improvements.  Some packages ship very old copies of these script, that for example don't know about the Musl C library.  In that case, after running `./configure` you may get an error like
+
+```
+checking build system type... Invalid configuration `x86_64-linux-musl': system `musl' not recognized
+configure: error: /bin/sh ./config.sub x86_64-linux-musl failed
+```
+
+The `BinaryBuilder` environment provides the utility [`update_configure_scripts`](https://juliapackaging.github.io/BinaryBuilder.jl/dev/build_tips/#Utilities-in-the-build-environment-1) to automatically update these scripts, call it before `./configure`:
+
+```sh
+update_configure_scripts
+./configure --prefix=${prefix} --build=${MACHTYPE} --host=${target}
+make -j${nproc}
+make install
+```
+
 ### Building with an old GCC version a library that has dependencies built with newer GCC versions
 
 The keyword argument `preferred_gcc_version` to the `build_tarballs` function allows you to select a newer compiler to build a library, if needed.  Pure C libraries have good compatibility so that a library built with a newer compiler should be able to run on a system using an older GCC version without problems.  However, keep in mind that each GCC version in `BinaryBuilder.jl` comes bundled with a specific version of binutils  -- which provides the `ld` linker -- see [this table](https://github.com/JuliaPackaging/Yggdrasil/blob/master/RootFS.md#compiler-shards).
