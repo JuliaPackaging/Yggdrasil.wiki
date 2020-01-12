@@ -30,7 +30,7 @@ See for example [libwebp](https://github.com/JuliaPackaging/Yggdrasil/blob/9a1ae
 
 ### Old Autoconf helper scripts
 
-Packages using Autoconf come with some helper scripts -- like `config.sub` and `config.guess` -- that the upstream developers need to keep up-to-date in order to get the latest improvements.  Some packages ship very old copies of these script, that for example don't know about the Musl C library.  In that case, after running `./configure` you may get an error like
+Packages using Autoconf come with some helper scripts -- like `config.sub` and `config.guess` -- that the upstream developers need to keep up-to-date in order to get the latest improvements.  Some packages ship very old copies of these scripts, that for example don't know about the Musl C library.  In that case, after running `./configure` you may get an error like
 
 ```
 checking build system type... Invalid configuration `x86_64-linux-musl': system `musl' not recognized
