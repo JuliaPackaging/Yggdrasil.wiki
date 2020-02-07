@@ -4,7 +4,9 @@ This page collects some known build errors and trick how to fix them
 
 ### Header files of the dependencies can't be found
 
-Sometimes the build system can't find the header files of the dependencies, even if they're properly installed.  When this happens, you have to tell the C/C++ preprocessor where the files.  For example, if the project uses Autotools you can set the `CPPFLAGS` environment variable:
+Sometimes the build system can't find the header files of the dependencies, even if they're properly installed.  When this happens, you have to inform the C/C++ preprocessor where the files are.
+
+For example, if the project uses Autotools you can set the `CPPFLAGS` environment variable:
 
 ```sh
 export CPPFLAGS="-I${prefix}/include"
