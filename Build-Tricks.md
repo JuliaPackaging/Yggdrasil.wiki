@@ -120,7 +120,7 @@ make -j${nprocs}
 make install
 ```
 
-See for example [#354](https://github.com/JuliaPackaging/Yggdrasil/pull/354).
+See for example [#354](https://github.com/JuliaPackaging/Yggdrasil/pull/354) and [#982](https://github.com/JuliaPackaging/Yggdrasil/pull/982).
 
 ## Windows
 
