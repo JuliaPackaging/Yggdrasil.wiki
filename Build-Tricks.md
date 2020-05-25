@@ -1,3 +1,7 @@
+***Note**: this page has been moved to `BinaryBuilder.jl` documentation: [Build Troubleshooting](https://juliapackaging.github.io/BinaryBuilder.jl/dev/troubleshooting/)*
+
+---
+
 This page collects some known build errors and trick how to fix them
 
 ## Any platform
