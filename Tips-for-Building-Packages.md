@@ -1,3 +1,7 @@
+***Note**: this page has been moved to `BinaryBuilder.jl` documentation: [Tips for Building Packages](https://juliapackaging.github.io/BinaryBuilder.jl/dev/build_tips/)*
+
+---
+
 # Tips for Building Packages
 
 BinaryBuilder provides a convenient environment to enable cross-platform building. But, many libraries have complicated build scripts that may need to be adapted to support all of the BinaryBuilder targets.
